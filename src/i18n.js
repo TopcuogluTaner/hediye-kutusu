@@ -1,7 +1,7 @@
 // Every word a person reads, in Turkish and English. Both objects must keep the same keys (codec.test.js checks).
 // Plain strings fill elements marked data-t / data-ta in index.html; functions are for sentences with a name or number in them.
 const TR = {
-  title: 'Solmaz: solmayan bir hediye gönder', recvTitle: 'Sana bir hediye var', other: 'English',
+  title: 'Hediye Kutusu: solmayan bir hediye gönder', recvTitle: 'Sana bir hediye var', other: 'English',
   h1a: 'Solmayan bir hediye', h1b: 'gönder',
   lede: 'Hediyeni hazırla, notunu yaz, bağlantıyı gönder. Karşı taraf kutuyu açınca hediyen ortaya çıkar.',
   qKind: 'Ne gönderiyorsun?', qTheme: 'Kime gidiyor?', qNote: 'Notunu yaz', qWhen: 'Ne zaman açılsın?',
@@ -51,7 +51,7 @@ const TR = {
 };
 
 const EN = {
-  title: 'Solmaz: send a gift that never wilts', recvTitle: 'A gift for you', other: 'Türkçe',
+  title: 'Hediye Kutusu: send a gift that never wilts', recvTitle: 'A gift for you', other: 'Türkçe',
   h1a: 'Send a gift that', h1b: 'never wilts',
   lede: 'Build your gift, write a note, send the link. It appears when they open the box.',
   qKind: 'What are you sending?', qTheme: 'Who is it for?', qNote: 'Write your note', qWhen: 'When should it open?',

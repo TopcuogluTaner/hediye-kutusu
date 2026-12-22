@@ -1,4 +1,4 @@
-# Solmaz
+# Hediye Kutusu
 
 Solmayan bir hediye gönder. Üç boyutlu bir buket, pasta ya da kar küresi hazırlarsın, notunu yazarsın, çıkan bağlantıyı sevdiğine yollarsın. Karşı taraf bağlantıyı açınca bir hediye kutusu görür; kutuya dokununca hediye ortaya çıkar ve notun açılır.
 

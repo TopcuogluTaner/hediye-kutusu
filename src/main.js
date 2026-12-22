@@ -6,7 +6,7 @@ import { createScene } from './scene.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
-const DRAFT = 'solmaz-draft', REPLY = 'solmaz-reply';
+const DRAFT = 'hediye-kutusu-draft', REPLY = 'hediye-kutusu-reply';
 const today = () => dayOf(new Date());
 const hash = location.hash.slice(1), got = hash && decode(hash);
 
@@ -203,7 +203,7 @@ $('r-shake').onclick = () => scene.swirl(1.5);
 $('r-again').onclick = () => showRecv(shown, isPreview);
 $('r-save').onclick = () => scene.snapshot(THEMES[shown.theme].bg).toBlob(blob => {
   if (!blob) return;
-  const file = new File([blob], 'solmaz.png', { type: 'image/png' });
+  const file = new File([blob], 'hediye.png', { type: 'image/png' });
   // On a phone the share sheet is the way into the photo library; anywhere else a plain download does it.
   if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [file] })) return navigator.share({ files: [file] }).catch(() => {});
   const a = el('a', { href: URL.createObjectURL(blob), download: file.name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
