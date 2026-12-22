@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Solmaz: solmayan bir hediye gönder</title>
+<meta name="description" content="Üç boyutlu bir buket, pasta ya da kar küresi hazırla, notunu yaz, bağlantısını sevdiğine gönder. Hesap yok, kayıt yok.">
+<meta property="og:title" content="Sana bir hediye var">
+<meta property="og:description" content="Biri sana solmayan bir hediye gönderdi. Açmak için dokun.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="__SITE__/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#faf4ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23b3203a'/%3E%3Cpath d='M32 50C12 36 15 18 25 18c4 0 7 3 7 7 0-4 3-7 7-7 10 0 13 18-7 32z' fill='%23fff1ea'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Caveat:wght@500;600&family=Figtree:wght@400;500;600;700&display=swap">
+</head>
+<body data-mode="maker">
+<div class="layout">
+  <div id="stage">
+    <canvas id="gl" role="img" aria-label="Üç boyutlu hediye" data-ta="canvas"></canvas>
+    <p id="flat-msg" data-t="flat" hidden>Bu cihaz üç boyutlu sahneyi gösteremiyor. Not yine de burada.</p>
+    <div class="pbar" id="pbar" hidden><span data-t="previewBar">Önizleme: alıcı bunu görecek</span> <button type="button" id="p-back" data-t="back">Düzenlemeye dön</button></div>
+    <div class="rhead" id="rhead"><h1 id="r-title"></h1><p id="r-from"></p></div>
+    <p class="hint" id="hint" role="status"></p>
+    <button type="button" class="round" id="mute" aria-pressed="false" aria-label="Sesi kapat" data-ta="soundOff">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg>
+    </button>
+    <div class="stagebar" id="bar">
+      <button type="button" class="btn pri" id="r-open">Hediyeyi aç</button>
+      <button type="button" class="btn pri" id="r-blow" data-t="blow" hidden>Mumları üfle</button>
+      <button type="button" class="btn pri" id="r-note" data-t="readNote" hidden>Notu oku</button>
+      <button type="button" class="btn" id="r-shake" data-t="shake" hidden>Salla</button>
+      <button type="button" class="btn" id="r-again" data-t="again" hidden>Baştan izle</button>
+      <button type="button" class="btn" id="r-save" data-t="save" hidden>Resmi kaydet</button>
+      <a class="btn" id="r-make" href="./" hidden>Sen de bir hediye gönder</a>
+    </div>
+  </div>
+
+  <main class="side" id="side">
+    <header>
+      <div class="top"><p class="brand">Solmaz</p><button type="button" class="lang" id="lang" data-t="other">English</button></div>
+      <h1><span data-t="h1a">Solmayan bir hediye</span> <em data-t="h1b">gönder</em></h1>
+      <p class="lede" data-t="lede">Hediyeni hazırla, notunu yaz, bağlantıyı gönder. Karşı taraf kutuyu açınca hediyen ortaya çıkar.</p>
+    </header>
+
+    <section class="step">
+      <h2 id="q-kind" data-t="qKind">Ne gönderiyorsun?</h2>
+      <div class="chips" id="kinds" role="group" aria-labelledby="q-kind"></div>
+    </section>
+
+    <section class="step">
+      <h2 id="q-theme" data-t="qTheme">Kime gidiyor?</h2>
+      <div class="chips" id="themes" role="group" aria-labelledby="q-theme"></div>
+    </section>
+
+    <section class="step">
+      <h2><span id="build"></span> <small id="count"></small></h2>
+      <div class="swatches" id="colors" role="group" aria-label="Renk" data-ta="colorGroup"></div>
+      <div class="tray" id="tray" role="group" aria-label="Ekle" data-ta="trayGroup"></div>
+      <div class="row">
+        <button type="button" class="btn sm" id="lucky" data-t="lucky">Şansıma</button>
+        <button type="button" class="btn sm" id="undo" data-t="undo">Sonuncuyu çıkar</button>
+      </div>
+      <ul class="picked" id="picked" aria-label="Eklediklerin" data-ta="pickedGroup"></ul>
+      <p class="lab" id="body-label"></p>
+      <div class="swatches" id="bodies" role="group" aria-labelledby="body-label"></div>
+      <p class="lab" id="trim-label"></p>
+      <div class="swatches" id="trims" role="group" aria-labelledby="trim-label"></div>
+    </section>
+
+    <section class="step">
+      <h2 data-t="qNote">Notunu yaz</h2>
+      <label class="f"><span data-t="to">Kime</span> <input id="f-to" maxlength="30" autocomplete="off" placeholder="Anneciğim" data-tp="toPh"></label>
+      <div class="ideas" id="ideas" role="group" aria-label="Hazır mesajlar" data-ta="ideasGroup"></div>
+      <label class="f"><span data-t="msg">Mesaj</span> <textarea id="f-msg" maxlength="300" rows="4" placeholder="İçinden geleni yaz." data-tp="msgPh"></textarea><span class="counter" id="f-count"></span></label>
+      <label class="f"><span data-t="from">Kimden</span> <input id="f-from" maxlength="30" autocomplete="off" placeholder="Adın" data-tp="fromPh"></label>
+    </section>
+
+    <section class="step">
+      <h2 id="q-when" data-t="qWhen">Ne zaman açılsın?</h2>
+      <div class="chips" id="when" role="group" aria-labelledby="q-when">
+        <button type="button" class="chip" data-t="now">Hemen</button>
+        <button type="button" class="chip" data-t="onDay">Belirli bir gün</button>
+      </div>
+      <div id="f-date-row" hidden>
+        <label class="f"><span data-t="dateLabel">Açılış günü</span> <input type="date" id="f-date" aria-describedby="date-note"></label>
+        <p class="fine" id="date-note" data-t="dateNote">O güne kadar kutu kapalı kalır ve kaç gün kaldığını gösterir.</p>
+      </div>
+      <div id="drip-row">
+        <label class="check"><input type="checkbox" id="f-drip" aria-describedby="drip-note"> <span data-t="drip">Her gün bir çiçek açsın</span></label>
+        <p class="fine" id="drip-note" data-t="dripNote">Buket, açıldığı gün tek çiçekle başlar ve her gün bir çiçek daha açar. Karşı taraf bağlantıya her gün yeniden bakar.</p>
+      </div>
+    </section>
+
+    <div class="savebar">
+      <div class="row">
+        <button type="button" class="btn" id="preview" data-t="preview">Önizle</button>
+        <button type="button" class="btn pri grow" id="copy" data-t="copy">Bağlantıyı kopyala</button>
+        <button type="button" class="btn pri" id="share" data-t="share" hidden>Gönder</button>
+      </div>
+      <input class="link" id="link" readonly hidden aria-label="Hediye bağlantısı" data-ta="linkLabel">
+      <p class="fine" data-t="fine">Hediye ve not bağlantının içinde taşınır. Hiçbir sunucuya kaydedilmez, hesap gerekmez.</p>
+    </div>
+  </main>
+</div>
+
+<dialog id="note" aria-label="Not" data-ta="noteLabel">
+  <form method="dialog"><button class="x" aria-label="Notu kapat" data-ta="closeNote"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
+  <p class="n-to" id="n-to"></p>
+  <p class="n-msg" id="n-msg"></p>
+  <p class="n-from" id="n-from"></p>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
